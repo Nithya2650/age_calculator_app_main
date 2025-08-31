@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Age calculator app</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: hsl(0, 0%, 94%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 2rem;
+      border-radius: 1rem 1rem 8rem 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 500px;
+      width: 100%;
+    }
+    .inputs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .inputs div {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: hsl(0, 1%, 44%);
+      margin-bottom: 0.3rem;
+      letter-spacing: 2px;
+    }
+    input {
+      padding: 0.5rem;
+      font-size: 1.2rem;
+      border: 1px solid hsl(0, 0%, 86%);
+      border-radius: 0.4rem;
+      width: 100px;
+      font-weight: bold;
+    }
+    input:focus {
+      outline: none;
+      border-color: hsl(259, 100%, 65%);
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 1.5rem 0;
+    }
+    .divider hr {
+      flex: 1;
+      border: none;
+      border-top: 1px solid hsl(0, 0%, 86%);
+    }
+    .circle {
+      background: hsl(259, 100%, 65%);
+      color: white;
+      font-size: 1.5rem;
+      border-radius: 50%;
+      padding: 0.8rem 1rem;
+      cursor: pointer;
+    }
+    .results {
+      font-size: 2.5rem;
+      font-weight: 800;
+      font-style: italic;
+      line-height: 3rem;
+    }
+    .results span {
+      color: hsl(259, 100%, 65%);
+    }
+    @media (max-width: 600px) {
+      .inputs {
+        flex-direction: column;
+      }
+      input {
+        width: 100%;
+      }
+      .results {
+        font-size: 2rem;
+      }
+    }
+    .attribution { font-size: 11px; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Input Section -->
+    <div class="inputs">
+      <div>
+        <label for="day">DAY</label>
+        <input type="number" id="day" placeholder="DD">
+      </div>
+      <div>
+        <label for="month">MONTH</label>
+        <input type="number" id="month" placeholder="MM">
+      </div>
+      <div>
+        <label for="year">YEAR</label>
+        <input type="number" id="year" placeholder="YYYY">
+      </div>
+    </div>
+
+    <!-- Divider with Button -->
+    <div class="divider">
+      <hr>
+      <div class="circle" onclick="calculateAge()">⬇</div>
+    </div>
+
+    <!-- Results -->
+    <div class="results">
+      <p><span id="yy">--</span> years</p>
+      <p><span id="mm">--</span> months</p>
+      <p><span id="dd">--</span> days</p>
+    </div>
+  </div>
+
+  <script>
+    function calculateAge() {
+      let d = document.getElementById("day").value;
+      let m = document.getElementById("month").value;
+      let y = document.getElementById("year").value;
+
+      if (!d || !m || !y) return;
+
+      let today = new Date();
+      let birthDate = new Date(`${y}-${m}-${d}`);
+
+      let years = today.getFullYear() - birthDate.getFullYear();
+      let months = today.getMonth() - birthDate.getMonth();
+      let days = today.getDate() - birthDate.getDate();
+
+      if (days < 0) {
+        months--;
+        days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+      }
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      document.getElementById("yy").textContent = years;
+      document.getElementById("mm").textContent = months;
+      document.getElementById("dd").textContent = days;
+    }
+  </script>
+
+  <div class="attribution">
+    <!-- Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+    Coded by <a href="#">nithya</a><div class="-</div> -->
+  </div>
+</body>
+</html>
